@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 from typing import Any
+from urllib.parse import quote
 
 import aiohttp
 
@@ -81,3 +82,25 @@ class FormlabsApi:
     async def async_list_printers(self) -> list[dict[str, Any]]:
         # ✅ Minimal: only this endpoint for now
         return await self._request("GET", "/printers/")
+
+    async def async_list_prints(self, printer_serial: str, per_page: int = 5) -> list[dict[str, Any]]:
+        """Most recent print runs of one printer (paginated endpoint)."""
+        data = await self._request(
+            "GET",
+            f"/printers/{quote(str(printer_serial), safe='')}/prints/",
+            params={"per_page": per_page},
+        )
+        if isinstance(data, dict):
+            data = data.get("results")
+        return data if isinstance(data, list) else []
+
+    async def async_list_events(self, printer_serial: str, per_page: int = 5) -> list[dict[str, Any]]:
+        """Most recent account events of one printer (diagnostics only)."""
+        data = await self._request(
+            "GET",
+            "/events/",
+            params={"printer": str(printer_serial), "per_page": per_page},
+        )
+        if isinstance(data, dict):
+            data = data.get("results")
+        return data if isinstance(data, list) else []

@@ -29,7 +29,7 @@ def _is_online(printer: dict[str, Any]) -> bool:
     s = _status_str(printer)
     if s is None:
         return False
-    return str(s).upper() not in ("OFFLINE", "DISCONNECTED", "UNKNOWN")
+    return str(s).upper() not in ("OFFLINE", "DISCONNECTED")
 
 
 def _current_print_run(printer: dict[str, Any]) -> dict[str, Any] | None:

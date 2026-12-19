@@ -35,10 +35,12 @@ def _printer_status_str(printer: dict[str, Any]) -> str | None:
 
 
 def _is_online(printer: dict[str, Any]) -> bool:
+    # UNKNOWN is not offline: some models never report a live status on
+    # /printers/, and their entities must stay readable.
     s = _printer_status_str(printer)
     if s is None:
         return False
-    return str(s).upper() not in ("OFFLINE", "DISCONNECTED", "UNKNOWN")
+    return str(s).upper() not in ("OFFLINE", "DISCONNECTED")
 
 
 def _current_print_run(printer: dict[str, Any]) -> dict[str, Any] | None:
@@ -238,6 +240,9 @@ _SENSITIVE_SUBSTRINGS = (
     "signature",
     "awsaccesskeyid",
     "email",
+    "username",
+    "first_name",
+    "last_name",
 )
 
 
@@ -253,6 +258,9 @@ def _redact(obj: Any) -> Any:
         return out
     if isinstance(obj, list):
         return [_redact(x) for x in obj]
+    if isinstance(obj, str) and "Signature=" in obj and "?" in obj:
+        # Signed URL: keep the address, drop the signature
+        return obj.split("?", 1)[0] + "?***REDACTED***"
     return obj
 
 

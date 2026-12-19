@@ -106,12 +106,15 @@ class FormlabsOnlineBinarySensor(_Base, BinarySensorEntity):
         self._attr_name = "Online"
 
     @property
-    def is_on(self) -> bool:
-        # "Online" = we have a status and it isn't explicitly OFFLINE
+    def is_on(self) -> bool | None:
+        # "Online" = we have a status and it isn't explicitly OFFLINE.
+        # UNKNOWN means the API cannot tell, so the sensor reports unknown.
         s = _status(self._printer())
         if s is None:
             return False
-        return str(s).upper() not in ("OFFLINE", "DISCONNECTED", "UNKNOWN")
+        if str(s).upper() == "UNKNOWN":
+            return None
+        return str(s).upper() not in ("OFFLINE", "DISCONNECTED")
 
 
 class FormlabsPrintingBinarySensor(_Base, BinarySensorEntity):
