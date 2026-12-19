@@ -862,6 +862,12 @@ class FormlabsRawPayloadSensor(_Base, SensorEntity):
         self._attr_name = "Raw payload"
 
     @property
+    def available(self) -> bool:
+        # Diagnostics must stay readable when the printer looks offline:
+        # that is exactly when the payload is needed to see why.
+        return CoordinatorEntity.available.fget(self)
+
+    @property
     def native_value(self):
         # Stable state marker
         return _printer_status_str(self._printer()) or "UNKNOWN"
