@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Formlabs",
+        "description": "Enter your Formlabs Developer API credentials",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client Secret"
+        }
+      }
+    },
+    "error": {
+      "auth": "Authentication failed"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Local PreForm Server",
+        "description": "Optional. Some printers do not report a live status to the Formlabs cloud API. A PreForm Server on your network does. Leave the address empty to use the cloud only.",
+        "data": {
+          "preform_server_url": "PreForm Server address (for example http://192.168.1.10:44388)",
+          "printer_addresses": "Printer IP addresses, separated by commas"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "The address must start with http:// or https://",
+      "cannot_connect": "Could not reach a PreForm Server at that address"
+    }
+  }
+}

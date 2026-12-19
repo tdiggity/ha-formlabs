@@ -5,6 +5,10 @@ DOMAIN = "formlabs"
 CONF_CLIENT_ID = "client_id"
 CONF_CLIENT_SECRET = "client_secret"
 
+# Options: optional PreForm Server (Formlabs Local API) for live status
+CONF_LOCAL_URL = "preform_server_url"
+CONF_PRINTER_ADDRESSES = "printer_addresses"
+
 DATA_API = "api"
 DATA_COORDINATOR = "coordinator"
 

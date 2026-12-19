@@ -13,5 +13,21 @@
     "error": {
       "auth": "Échec d’authentification"
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "PreForm Server local",
+        "description": "Facultatif. Certaines imprimantes ne communiquent pas leur état en direct à l’API cloud Formlabs. Un PreForm Server sur votre réseau le fait. Laissez l’adresse vide pour n’utiliser que le cloud.",
+        "data": {
+          "preform_server_url": "Adresse du PreForm Server (par exemple http://192.168.1.10:44388)",
+          "printer_addresses": "Adresses IP des imprimantes, séparées par des virgules"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "L’adresse doit commencer par http:// ou https://",
+      "cannot_connect": "Impossible de joindre un PreForm Server à cette adresse"
+    }
   }
 }
